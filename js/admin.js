@@ -34,10 +34,10 @@
     return location.protocol === 'file:' ||
       /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$/.test(location.hostname);
   }
+  // Client pages live at view.html next to this admin page (or under siteUrl if set).
   function linkBase() {
-    if (CFG.siteUrl) return new URL(CFG.siteUrl, location.href).href;
-    // file:// has no index page for a folder, so point straight at index.html there
-    return new URL(location.protocol === 'file:' ? 'index.html' : './', location.href).href;
+    var root = CFG.siteUrl ? new URL(CFG.siteUrl.replace(/\/?$/, '/'), location.href) : location.href;
+    return new URL('view.html', root).href;
   }
 
   /* ---------- helpers ---------- */
@@ -239,7 +239,6 @@
   }
 
   /* ---------- start ---------- */
-  $('#general-link').href = linkBase();
   renderWarnings();
   renderHistory();
   UI.fill(document);

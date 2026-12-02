@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your Wedding Package — Loyal Studio</title>
+  <meta name="description" content="Your personal wedding package from Loyal Studio.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f0e0d">
+
+  <!-- Link preview on WhatsApp / Facebook (needs the full site address). -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Your Wedding Package — Loyal Studio">
+  <meta property="og:description" content="Your story. Our vision. Timeless memories. See your package and personalise it with add-ons.">
+  <meta property="og:image" content="https://loyalstudio-web.github.io/catalog-app/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-customer">
+  <a class="skip" href="#packages">Skip to packages</a>
+
+  <header id="hero" class="hero dark"></header>
+
+  <main>
+    <section id="work" class="work dark" aria-labelledby="work-h">
+      <div class="wrap work-head">
+        <h2 id="work-h" class="eyebrow">A glimpse of our work</h2>
+        <p>Swipe &rarr;</p>
+      </div>
+      <div class="strip" id="strip"></div>
+    </section>
+
+    <div class="paper">
+      <section id="packages" class="section" aria-labelledby="packages-h">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="packages-h" class="tape">Wedding Packages</h2>
+            <p id="packages-intro">Tap a package to see everything that’s included.</p>
+          </div>
+          <div id="picker" class="picker" role="radiogroup" aria-label="Choose a package"></div>
+          <div id="pkg-detail"></div>
+          <details class="compare" id="compare">
+            <summary>Compare all packages <span class="ico" data-icon="chevron"></span></summary>
+            <div class="table-wrap" id="compare-table"></div>
+          </details>
+        </div>
+      </section>
+
+      <section id="addons" class="section" aria-labelledby="addons-h" style="padding-top:8px">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="addons-h" class="tape">Add-ons</h2>
+            <p>Make it yours. Tap to add extras and your total updates instantly.</p>
+          </div>
+          <ul id="addon-list" class="addons"></ul>
+          <p id="included-note" class="included-note" hidden></p>
+        </div>
+      </section>
+
+      <section id="guidelines" class="section" aria-labelledby="guidelines-h" style="padding-top:8px">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="guidelines-h" class="tape">Booking Guidelines</h2>
+          </div>
+          <ol id="rules" class="rules"></ol>
+        </div>
+      </section>
+    </div>
+
+    <section id="summary" class="summary dark" aria-labelledby="summary-h">
+      <div class="wrap">
+        <p class="eyebrow" style="color:var(--gold)">Your selection</p>
+        <h2 id="summary-h">Ready when you are</h2>
+        <div class="receipt">
+          <ul id="lines" class="lines"></ul>
+          <div class="total">
+            <span>Estimated total</span>
+            <strong id="total" aria-live="polite"></strong>
+          </div>
+          <p class="fine">This estimate is based on your selections. Loyal Studio will confirm the final quote with you.</p>
+          <div class="cta-row">
+            <a id="cta-confirm" class="btn btn-gold" target="_blank" rel="noopener"><span class="ico" data-icon="whatsapp"></span><span>Confirm on WhatsApp</span></a>
+            <a id="cta-question" class="btn btn-line" target="_blank" rel="noopener">Ask a question</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer dark"></footer>
+
+  <div id="sticky" class="sticky" inert>
+    <div class="sticky-in">
+      <div>
+        <small id="sticky-label"></small>
+        <strong id="sticky-total"></strong>
+      </div>
+      <a id="sticky-cta" class="btn btn-gold" href="#summary">Review &amp; confirm</a>
+    </div>
+  </div>
+
+  <noscript><p style="padding:24px;text-align:center">Please enable JavaScript to view your wedding package.</p></noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/link.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+</html>

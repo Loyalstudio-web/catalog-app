@@ -133,6 +133,11 @@ h1, h2, h3, h4 { text-wrap: balance; }
   overflow-wrap: anywhere;
 }
 .hero-names.is-tagline { font-size: clamp(2.3rem, 9.4vw, 3.9rem); }
+.no-client { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 6px; padding: 40px 0; }
+.hero:has(.no-client) { padding: 0; }
+.no-client .brand { margin-bottom: 28px; }
+.no-client .hero-sub { max-width: 34ch; }
+.no-client .btn .ico svg { width: 20px; height: 20px; }
 .hero-sub { margin: 0; font-weight: 300; letter-spacing: 0.06em; color: var(--muted-dark); }
 .facts {
   list-style: none; margin: 28px 0 0; padding: 0; text-align: left;

@@ -1,10 +1,11 @@
 /* Lets the installed admin app open without internet.
    Always tries the network first, so price changes you publish show up straight away. */
-const CACHE = 'loyal-v1';
+const CACHE = 'loyal-v2';
 const SHELL = [
-  './admin.html',
+  './',
   './index.html',
-  './admin.webmanifest',
+  './view.html',
+  './manifest.webmanifest',
   './css/styles.css',
   './js/config.js',
   './js/link.js',
@@ -46,7 +47,7 @@ self.addEventListener('fetch', (event) => {
       })
       .catch(() =>
         caches.match(req, { ignoreSearch: true }).then((hit) =>
-          hit || (req.mode === 'navigate' ? caches.match('./admin.html') : Response.error()))
+          hit || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error()))
       )
   );
 });

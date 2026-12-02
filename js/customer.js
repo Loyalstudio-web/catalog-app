@@ -90,38 +90,40 @@
   function fact(icon, label, value) {
     return h('li', { class: 'fact' }, UI.icon(icon), h('small', null, label), h('strong', null, value));
   }
+  /* Opened without a valid personal link: no catalog, just a pointer back to the studio. */
+  function renderNoClient() {
+    $('#hero').append(h('div', { class: 'wrap no-client' },
+      h('div', { class: 'brand' }, h('div', { class: 'badge lg' }, logo()), h('span', { class: 'brand-name' }, CFG.studio.name)),
+      h('h1', { class: 'hero-names is-tagline' }, badLink ? 'This link looks incomplete' : 'Your personal package page'),
+      h('p', { class: 'hero-sub' }, badLink
+        ? 'Part of the link seems to be missing. Please ask ' + CFG.studio.name + ' to send it again.'
+        : 'This page opens from the personal link ' + CFG.studio.name + ' sends you on WhatsApp.'),
+      h('div', { class: 'hero-cta' },
+        h('a', { class: 'btn btn-gold', href: wa(badLink ? 'Hello ' + CFG.studio.name + '! My package link isn’t opening. Could you send it again?' : 'Hello ' + CFG.studio.name + '! I would like to know about your wedding packages.'), target: '_blank', rel: 'noopener' },
+          UI.icon('whatsapp'), 'Message us on WhatsApp'))));
+    document.querySelector('main').hidden = true;
+    $('#footer').hidden = true;
+    $('#sticky').remove();
+  }
+
   function renderHero() {
-    var copy = h('div', { class: 'hero-copy' });
-    if (client) {
-      copy.append(
-        h('p', { class: 'eyebrow hero-eyebrow' }, 'Prepared for'),
-        h('h1', { class: 'hero-names' }, client.name),
-        h('p', { class: 'hero-sub' }, 'Your wedding package from ' + CFG.studio.name),
-        h('ul', { class: 'facts' },
-          fact('calendar', 'Date', UI.fmtDate(client.date)),
-          client.time ? fact('clock', 'Time', UI.fmtTime(client.time)) : null,
-          fact('pin', 'Venue', client.venue))
-      );
-      var days = UI.daysUntil(client.date);
-      if (days === 0) copy.append(h('p', { class: 'countdown' }, 'Today is the big day'));
-      else if (days > 0) copy.append(h('p', { class: 'countdown' }, h('b', null, days), days === 1 ? ' day to go' : ' days to go'));
-    } else {
-      copy.append(
-        h('p', { class: 'eyebrow hero-eyebrow' }, 'Wedding Packages ' + CFG.year),
-        h('h1', { class: 'hero-names is-tagline' }, CFG.studio.tagline),
-        h('p', { class: 'hero-sub' }, 'Photography and films for your wedding, in three packages.')
-      );
-    }
-    if (badLink) {
-      copy.append(h('p', { class: 'notice', role: 'status' },
-        'This link looks incomplete, so your details couldn’t be shown. Please ask ' + CFG.studio.name + ' to send it again. Our packages are below.'));
-    }
+    var copy = h('div', { class: 'hero-copy' },
+      h('p', { class: 'eyebrow hero-eyebrow' }, 'Prepared for'),
+      h('h1', { class: 'hero-names' }, client.name),
+      h('p', { class: 'hero-sub' }, 'Your wedding package from ' + CFG.studio.name),
+      h('ul', { class: 'facts' },
+        fact('calendar', 'Date', UI.fmtDate(client.date)),
+        client.time ? fact('clock', 'Time', UI.fmtTime(client.time)) : null,
+        fact('pin', 'Venue', client.venue)));
+    var days = UI.daysUntil(client.date);
+    if (days === 0) copy.append(h('p', { class: 'countdown' }, 'Today is the big day'));
+    else if (days > 0) copy.append(h('p', { class: 'countdown' }, h('b', null, days), days === 1 ? ' day to go' : ' days to go'));
     copy.append(h('div', { class: 'hero-cta' },
       h('a', { class: 'btn btn-gold', href: '#packages' }, recommended ? 'See your package' : 'View packages')));
 
     var arch = h('figure', { class: 'arch', style: 'margin:0 auto' },
       h('img', { src: 'assets/img/hero-arch.jpg', alt: 'A couple at their wedding reception, photographed by ' + CFG.studio.name, width: 760, height: 873, fetchpriority: 'high' }),
-      client ? h('figcaption', { class: 'arch-caption' }, CFG.studio.tagline) : null);
+      h('figcaption', { class: 'arch-caption' }, CFG.studio.tagline));
 
     $('#hero').append(h('div', { class: 'wrap' },
       h('div', { class: 'brand' }, h('div', { class: 'badge' }, logo()), h('span', { class: 'brand-name' }, CFG.studio.name)),
@@ -325,10 +327,8 @@
   }
 
   /* ---------- start ---------- */
-  if (client) {
-    document.title = client.name + ' — Wedding Package · ' + CFG.studio.name;
-    document.head.append(h('meta', { name: 'robots', content: 'noindex' }));
-  }
+  if (!client) { renderNoClient(); return; }
+  document.title = client.name + ' — Wedding Package · ' + CFG.studio.name;
   renderHero();
   renderGallery();
   renderPicker();
