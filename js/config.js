@@ -9,7 +9,7 @@ window.LOYAL_CONFIG = {
     tagline: 'Your story. Our vision. Timeless memories.',
     // WhatsApp number that receives customer confirmations.
     // Country code + number, digits only. Example: '919876543210'
-    whatsapp: '91XXXXXXXXXX',
+    whatsapp: '917010952592',
     // Optional: shown as a "Call us" button. Leave '' to hide.
     phone: '',
     // Optional: full Instagram link. Leave '' to hide.
