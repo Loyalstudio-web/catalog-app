@@ -25,9 +25,9 @@ window.LOYAL_CONFIG = {
 
   year: 2027,
 
-  // Set to false once the add-on prices below are your real prices.
-  // While true, the admin page shows a reminder.
-  samplePrices: true,
+  // Add-on prices below are the studio's real prices (confirmed).
+  // Set to true only if you put in temporary prices; the admin page then shows a reminder.
+  samplePrices: false,
 
   /* ---------------- PACKAGES (from the 2027 brochure) ---------------- */
   packages: [
@@ -36,9 +36,6 @@ window.LOYAL_CONFIG = {
       name: 'The Classic',
       short: 'Classic',
       price: 75000,
-      cover: 'assets/img/classic.jpg',
-      coverPosition: '50% 22%',
-      coverAlt: 'Bride portraits in a pink silk saree',
       coverage: ['Traditional Photography', 'Candid Photography', 'Traditional Videography'],
       included: [
         'Signature Wedding Album',
@@ -54,9 +51,6 @@ window.LOYAL_CONFIG = {
       name: 'The Signature',
       short: 'Signature',
       price: 130000,
-      cover: 'assets/img/signature.jpg',
-      coverPosition: '42% 50%',
-      coverAlt: 'Couple lying among flowers',
       coverage: [
         'Traditional Photography',
         'Traditional Videography (2)',
@@ -79,9 +73,6 @@ window.LOYAL_CONFIG = {
       name: 'The Royal',
       short: 'Royal',
       price: 175000,
-      cover: 'assets/img/royal.jpg',
-      coverPosition: '50% 40%',
-      coverAlt: 'Couple touching foreheads in a forest',
       coverage: [
         'Traditional Photography',
         'Traditional Videography (2)',
@@ -124,7 +115,6 @@ window.LOYAL_CONFIG = {
   ],
 
   /* ---------------- ADD-ONS ----------------
-     !! SAMPLE PRICES — replace with your real prices, then set samplePrices: false !!
      type: 'toggle' = on/off, 'qty' = customer picks a quantity (up to max)
      hideFor: package ids where this add-on is already included            */
   addons: [

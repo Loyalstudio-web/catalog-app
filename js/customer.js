@@ -85,7 +85,7 @@
 
   /* ---------- hero ---------- */
   function logo() {
-    return h('img', { src: 'assets/img/logo.png', alt: CFG.studio.name + ' logo', width: 264, height: 345 });
+    return h('img', { src: 'assets/img/logo.png', alt: CFG.studio.name + ' logo', width: 277, height: 360 });
   }
   function fact(icon, label, value) {
     return h('li', { class: 'fact' }, UI.icon(icon), h('small', null, label), h('strong', null, value));
@@ -175,10 +175,14 @@
   }
   function renderDetail() {
     var p = byId(state.pkg);
+    // Gold-on-black title panel; diamonds mark the tier (1 = first package, 2 = second, ...)
+    var tier = packages.indexOf(p) + 1;
     var cover = h('div', { class: 'pkg-cover' },
-      h('img', { src: p.cover, alt: p.coverAlt || '', style: 'object-position:' + (p.coverPosition || '50% 50%') }),
-      p.id === recommended ? h('span', { class: 'pkg-flag' }, 'Recommended for you') : null,
-      h('div', { class: 'pkg-title' }, h('small', null, CFG.studio.name), h('h3', null, p.name)));
+      h('div', { class: 'pkg-title' },
+        p.id === recommended ? h('span', { class: 'pkg-flag' }, 'Recommended for you') : null,
+        h('small', null, CFG.studio.name),
+        h('h3', null, p.name),
+        h('span', { class: 'pkg-orn', 'aria-hidden': 'true' }, h('i'), new Array(tier + 1).join('◆'), h('i'))));
     var body = h('div', { class: 'pkg-body' },
       h('div', { class: 'price-row' }, h('small', null, 'Package amount'), h('strong', null, inr(p.price))),
       h('div', { class: 'block block-wide' },
