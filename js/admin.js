@@ -40,6 +40,15 @@
     return new URL('view.html', root).href;
   }
 
+  // WhatsApp remembers the preview card of every link it has seen. A short creation stamp
+  // (&s=...) makes each proposal's link new, so WhatsApp always builds a fresh card.
+  // The client page ignores it.
+  function uniqueUrl(url) {
+    var u = new URL(url);
+    u.searchParams.set('s', Date.now().toString(36));
+    return u.href;
+  }
+
   /* ---------- helpers ---------- */
   function code(t) { return h('code', null, t); }
   function pkgName(id) {
@@ -137,9 +146,9 @@
       created: new Date().toISOString(),
       name: data.name, date: data.date, time: data.time, venue: data.venue, pkg: data.pkg,
       phone: cleanPhone(f.phone.value),
-      url: LL.buildUrl(linkBase(), data),
+      url: uniqueUrl(LL.buildUrl(linkBase(), data)),
     };
-    history = [entry].concat(history.filter(function (e) { return e.id !== editingId && e.url !== entry.url; }));
+    history = [entry].concat(history.filter(function (e) { return e.id !== editingId; }));
     saveHistory();
     resetForm();
     renderHistory();
