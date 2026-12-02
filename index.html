@@ -90,7 +90,8 @@
       </div>
       <div class="field">
         <label for="r-msg">Message <span class="hint">(edit before sending if you like)</span></label>
-        <textarea id="r-msg" rows="6"></textarea>
+        <textarea id="r-msg" rows="6" aria-describedby="r-emoji-warn"></textarea>
+        <span id="r-emoji-warn" class="hint emoji-warn" hidden>Some emojis in this message (such as 😊 💐 🌸) may show as “�” in WhatsApp. Safe ones: ✨ ❤️ ☺️ ⭐ ✅</span>
       </div>
       <div class="btn-row">
         <a id="r-wa" class="btn btn-gold" target="_blank" rel="noopener"><span class="ico" data-icon="whatsapp"></span>Send on WhatsApp</a>
