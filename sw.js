@@ -1,6 +1,6 @@
 /* Lets the installed admin app open without internet.
    Always tries the network first, so price changes you publish show up straight away. */
-const CACHE = 'loyal-v4';
+const CACHE = 'loyal-v5';
 const SHELL = [
   './',
   './index.html',

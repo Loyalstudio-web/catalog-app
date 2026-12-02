@@ -92,7 +92,7 @@
       w.push(['Add-on prices are still sample values. Put your real prices in ', code('js/config.js'), ', then set ', code('samplePrices: false'), '.']);
     }
     if (isLocal() && !CFG.siteUrl) {
-      w.push(['You’re running this on your own computer, so links made here only open on this computer. Create client links from the published admin page.']);
+      w.push(['You’re running this on your own computer, so links made here only open on this computer. Create proposals from the published app.']);
     }
     $('#warns').replaceChildren.apply($('#warns'), w.map(function (parts) {
       return h('div', { class: 'warn', role: 'note' }, h('span', { 'aria-hidden': 'true' }, '⚠️'), h('span', null, parts));
@@ -116,7 +116,7 @@
     $('#form').reset();
     clearErrors();
     editingId = null;
-    $('#f-submit').textContent = 'Create link';
+    $('#f-submit').textContent = 'Create proposal';
   }
 
   $('#form').addEventListener('submit', function (ev) {
@@ -204,7 +204,7 @@
     f.pkg.value = e.pkg || '';
     f.phone.value = e.phone || '';
     editingId = e.id;
-    $('#f-submit').textContent = 'Update link';
+    $('#f-submit').textContent = 'Update proposal';
     $('#form').scrollIntoView({ behavior: 'smooth', block: 'start' });
     f.name.focus({ preventScroll: true });
     toast('Editing — the old link will still open, so send the new one');

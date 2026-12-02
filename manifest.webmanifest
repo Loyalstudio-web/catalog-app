@@ -1,17 +1,30 @@
 {
-  "name": "Loyal Studio — Client Links",
-  "short_name": "Loyal Links",
-  "description": "Create personal wedding package links for Loyal Studio clients.",
+  "name": "Loyal Studio — Wedding Proposals",
+  "short_name": "Loyal Studio",
+  "description": "Create and share personalised wedding package proposals.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f7f5f0",
+  "background_color": "#0f0e0d",
   "theme_color": "#0f0e0d",
   "icons": [
-    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

@@ -141,18 +141,28 @@ window.LOYAL_CONFIG = {
 
   /* ---------------- PORTFOLIO STRIP ---------------- */
   gallery: [
-    // w / h = the image's pixel size (keeps the strip from jumping while photos load)
+    // Shown as a framed grid: 1st = arch, 2nd = tall portrait, 3rd = wide, 4th + 5th = small.
+    // w / h = the image's pixel size (keeps the layout steady while photos load)
+    // pos   = optional focus point when a photo is cropped to fit, e.g. '50% 30%'
     { src: 'assets/img/work-umbrella.jpg', w: 720, h: 816, alt: 'Couple laughing under a transparent umbrella in the rain', arch: true },
-    { src: 'assets/img/work-bride.jpg', w: 380, h: 820, alt: 'Bride portrait in silver jewellery' },
+    { src: 'assets/img/work-bride.jpg', w: 380, h: 820, pos: '50% 25%', alt: 'Bride portrait in silver jewellery' },
     { src: 'assets/img/work-lights.jpg', w: 900, h: 575, alt: 'Couple framed by red light-painting trails at night' },
-    { src: 'assets/img/work-garden-1.jpg', w: 377, h: 580, alt: 'Couple embracing in a garden' },
-    { src: 'assets/img/work-garden-2.jpg', w: 380, h: 580, alt: 'Couple standing together in a garden' },
+    { src: 'assets/img/work-garden-1.jpg', w: 377, h: 580, pos: '50% 30%', alt: 'Couple embracing in a garden' },
+    { src: 'assets/img/work-garden-2.jpg', w: 380, h: 580, pos: '50% 30%', alt: 'Couple standing together in a garden' },
   ],
 
   /* Message you send to the client with their link (editable before sending).
      {name} and {link} are filled in automatically. */
   shareMessage:
-    'Hi {name}! Thank you for your enquiry with Loyal Studio.\n\n' +
-    'Here is your personalised wedding package page, with your date, venue and our 2027 packages. ' +
-    'You can add extras and see your total instantly:\n{link}',
+    'Dear {name},\n\n' +
+    'Warm greetings from Loyal Studio! 💐\n\n' +
+    'Thank you so much for thinking of us for your wedding. It truly means a lot to us, ' +
+    'and we would be honoured to capture every beautiful moment of your special day.\n\n' +
+    'We have lovingly prepared a personal page just for you, with your wedding date, venue ' +
+    'and package details. You can also add any extras you like and see your total instantly:\n\n' +
+    '{link}\n\n' +
+    'Please take your time to go through it, and feel free to reach out with any questions. ' +
+    'We are always happy to help.\n\n' +
+    'With love,\n' +
+    'Team Loyal Studio ❤️',
 };

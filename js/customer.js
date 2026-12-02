@@ -138,7 +138,7 @@
     if (!items.length) { $('#work').hidden = true; return; }
     $('#strip').append.apply($('#strip'), items.map(function (g) {
       return h('figure', { class: g.arch ? 'is-arch' : null },
-        h('img', { src: g.src, alt: g.alt || '', width: g.w, height: g.h, loading: 'lazy', decoding: 'async' }));
+        h('img', { src: g.src, alt: g.alt || '', width: g.w, height: g.h, loading: 'lazy', decoding: 'async', style: g.pos ? 'object-position:' + g.pos : null }));
     }));
   }
 
