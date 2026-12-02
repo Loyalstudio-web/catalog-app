@@ -152,17 +152,19 @@ window.LOYAL_CONFIG = {
   ],
 
   /* Message you send to the client with their link (editable before sending).
-     {name} and {link} are filled in automatically. Emojis are fine here. */
+     {name} and {link} are filled in automatically. Emojis are fine here.
+     Keep {link} as the LAST thing in the message: that is how the reference message
+     that shows WhatsApp's large preview card is laid out. */
   shareMessage:
     'Dear {name},\n\n' +
     'Warm greetings from Loyal Studio! ✨\n\n' +
     'Thank you so much for thinking of us for your wedding. It truly means a lot to us, ' +
     'and we would be honoured to capture every beautiful moment of your special day.\n\n' +
-    'We have lovingly prepared a personal page just for you, with your wedding date, venue ' +
-    'and package details. You can also add any extras you like and see your total instantly:\n\n' +
-    '{link}\n\n' +
-    'Please take your time to go through it, and feel free to reach out with any questions. ' +
+    'Please take your time to go through your package, and feel free to reach out with any questions. ' +
     'We are always happy to help.\n\n' +
     'With love,\n' +
-    'Team Loyal Studio ❤️',
+    'Team Loyal Studio ❤️\n\n' +
+    'Here is your personal wedding package page, with your date, venue and package details. ' +
+    'You can also add extras and see your total instantly:\n' +
+    '{link}',
 };
