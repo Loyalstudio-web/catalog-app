@@ -49,8 +49,10 @@
     var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
     return Math.round((ymd(s).t - today) / 864e5);
   }
+  // Uses api.whatsapp.com/send, not wa.me: wa.me's redirect replaces every emoji with "�".
   function waLink(number, text) {
-    return 'https://wa.me/' + String(number || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(text);
+    var n = String(number || '').replace(/\D/g, '');
+    return 'https://api.whatsapp.com/send?' + (n ? 'phone=' + n + '&' : '') + 'text=' + encodeURIComponent(text);
   }
   var S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   var ICONS = {

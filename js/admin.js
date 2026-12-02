@@ -159,10 +159,7 @@
   /* ---------- result card ---------- */
   function updateWa() {
     if (!current) return;
-    var msg = $('#r-msg').value;
-    $('#r-wa').href = UI.waLink(current.phone, msg);
-    // WhatsApp's send link garbles emojis outside the basic range (most modern emojis)
-    $('#r-emoji-warn').hidden = !/[\uD800-\uDFFF]/.test(msg);
+    $('#r-wa').href = UI.waLink(current.phone, $('#r-msg').value);
   }
   function showResult(e) {
     current = e;

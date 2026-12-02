@@ -152,9 +152,7 @@ window.LOYAL_CONFIG = {
   ],
 
   /* Message you send to the client with their link (editable before sending).
-     {name} and {link} are filled in automatically.
-     Emojis: WhatsApp's send link garbles many newer emojis (💐 🌸 😊 turn into "�").
-     Older symbols come through safely, e.g. ✨ ❤️ ☺️ ✅ ⭐ ☀️ ✉️ ✿ ❀ */
+     {name} and {link} are filled in automatically. Emojis are fine here. */
   shareMessage:
     'Dear {name},\n\n' +
     'Warm greetings from Loyal Studio! ✨\n\n' +
