@@ -23,14 +23,16 @@
   var token = new URLSearchParams(location.search).get('c') || '';
   var client = token ? LL.decode(token) : null;
   var badLink = Boolean(token) && !client;
-  var recommended = client && byId(client.pkg) ? client.pkg : '';
+  // When the studio picks a package for the client, the link shows ONLY that package
+  // (no switcher, no comparison). With no package picked, the client can compare all.
+  var locked = client && byId(client.pkg) ? client.pkg : '';
 
   /* ---------- selection, remembered per link on this device ---------- */
   var storeKey = 'loyal.selection.' + (token || 'general');
-  var state = { pkg: recommended || packages[0].id, addons: {} };
+  var state = { pkg: locked || packages[0].id, addons: {} };
   try {
     var saved = JSON.parse(localStorage.getItem(storeKey) || 'null');
-    if (saved && byId(saved.pkg)) state.pkg = saved.pkg;
+    if (!locked && saved && byId(saved.pkg)) state.pkg = saved.pkg;
     if (saved && saved.addons && typeof saved.addons === 'object') {
       CFG.addons.forEach(function (a) {
         var q = Number(saved.addons[a.id]);
@@ -119,7 +121,7 @@
     if (days === 0) copy.append(h('p', { class: 'countdown' }, 'Today is the big day'));
     else if (days > 0) copy.append(h('p', { class: 'countdown' }, h('b', null, days), days === 1 ? ' day to go' : ' days to go'));
     copy.append(h('div', { class: 'hero-cta' },
-      h('a', { class: 'btn btn-gold', href: '#packages' }, recommended ? 'See your package' : 'View packages')));
+      h('a', { class: 'btn btn-gold', href: '#packages' }, locked ? 'See your package' : 'View packages')));
 
     var arch = h('figure', { class: 'arch', style: 'margin:0 auto' },
       h('img', { src: 'assets/img/hero-arch.jpg', alt: 'A couple at their wedding reception, photographed by ' + CFG.studio.name, width: 760, height: 873, fetchpriority: 'high' }),
@@ -142,10 +144,17 @@
 
   /* ---------- package picker + detail ---------- */
   function renderPicker() {
+    if (locked) {
+      // one package only: no switcher, no comparison table
+      $('#picker').hidden = true;
+      $('#compare').hidden = true;
+      $('#packages-h').textContent = 'Your Package';
+      $('#packages-intro').textContent = 'Everything included in ' + byId(locked).name + ', prepared for you.';
+      return;
+    }
     var picker = $('#picker');
     packages.forEach(function (p) {
       picker.append(h('button', { type: 'button', class: 'pick', role: 'radio', 'aria-checked': 'false', 'data-id': p.id, onclick: function () { choose(p.id); } },
-        p.id === recommended ? h('span', { class: 'flag' }, 'For you') : null,
         h('span', null, p.short || p.name),
         h('strong', null, inr(p.price))));
     });
@@ -158,9 +167,6 @@
       choose(next.id);
       picker.querySelector('[data-id="' + next.id + '"]').focus();
     });
-    if (recommended) {
-      $('#packages-intro').textContent = 'We’ve picked ' + byId(recommended).name + ' for you. Tap the others to compare.';
-    }
   }
   function syncPicker() {
     document.querySelectorAll('#picker .pick').forEach(function (b) {
@@ -179,7 +185,7 @@
     var tier = packages.indexOf(p) + 1;
     var cover = h('div', { class: 'pkg-cover' },
       h('div', { class: 'pkg-title' },
-        p.id === recommended ? h('span', { class: 'pkg-flag' }, 'Recommended for you') : null,
+        locked ? h('span', { class: 'pkg-flag' }, 'Prepared for you') : null,
         h('small', null, CFG.studio.name),
         h('h3', null, p.name),
         h('span', { class: 'pkg-orn', 'aria-hidden': 'true' }, h('i'), new Array(tier + 1).join('◆'), h('i'))));

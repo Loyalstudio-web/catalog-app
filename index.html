@@ -59,10 +59,11 @@
           <input id="f-venue" maxlength="140" placeholder="e.g. Sri Lakshmi Mahal, Coimbatore" required>
         </div>
         <div class="field">
-          <label for="f-pkg">Package to highlight</label>
-          <select id="f-pkg">
-            <option value="">None. Show all packages equally</option>
+          <label for="f-pkg">Package</label>
+          <select id="f-pkg" aria-describedby="f-pkg-hint">
+            <option value="">All packages (client chooses)</option>
           </select>
+          <span class="hint" id="f-pkg-hint">Pick one package and the client sees only that package.</span>
         </div>
         <div class="field">
           <label for="f-phone">Client’s WhatsApp number <span class="hint">(optional)</span></label>
